@@ -3,340 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shuyang Fei | Hardware systems portfolio</title>
-<meta name="description" content="Shuyang Fei, aerospace engineering student at UIUC. Projects in vehicle integration, composites, PCB design, rocket avionics and test.">
+<title>Shuyang Fei | Hardware systems engineer</title>
+<meta name="description" content="Shuyang Fei, hardware systems engineer and UIUC student. Vehicle integration, composites, PCB design, rocket avionics and test.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #FAFAF8;
+    --paper: #F7F7F4;
     --ink: #1B2024;
-    --graphite: #535C63;
-    --rule: #D6DADC;
-    --mask: #0D5E4E;       /* solder-mask green */
-    --mask-tint: #E4EEEA;
-    --night: #15201D;
+    --graphite: #5B636A;
+    --rule: #DADDDF;
+    --mask: #0D5E4E;      /* solder-mask green */
+    --mint: #8FD6BE;
+    --night: #14201C;
     --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --serif: "Source Serif 4", Georgia, serif;
-    --pad: clamp(20px, 5vw, 72px);
-    --wrap: 1240px;
+    --pad: clamp(20px, 5vw, 80px);
+    --wrap: 1320px;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.65; }
   img { display: block; max-width: 100%; height: auto; }
   figure { margin: 0; }
   a { color: var(--mask); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { color: var(--ink); }
   :focus-visible { outline: 2px solid var(--mask); outline-offset: 3px; }
-  h1, h2, h3, h4 { font-family: var(--sans); margin: 0; font-weight: 700; }
+  h1, h2, h3 { font-family: var(--sans); margin: 0; font-weight: 700; }
   p { margin: 0; }
-  ul { margin: 0; padding-left: 1.1em; }
-  li + li { margin-top: .5em; }
-  li::marker { color: var(--mask); }
-  strong { font-weight: 600; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
-
-  /* ---------- top ---------- */
-  .top { padding-top: clamp(28px, 5vw, 56px); }
-  .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: var(--sans); font-size: 15px; }
-  .top-bar nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-  .top-bar .who { font-weight: 700; }
-  .intro { margin-top: clamp(40px, 8vw, 96px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .intro h1 { font-size: clamp(40px, 7vw, 96px); font-stretch: 112%; line-height: 1.0; letter-spacing: -.02em; max-width: 16ch; }
-  .intro .lede { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.55; max-width: 40em; color: var(--ink); }
-  .intro .lede + .lede { color: var(--graphite); font-size: 18px; margin-top: -12px; }
-
-  /* project index: the hero's working part */
-  .index { margin-top: clamp(36px, 6vw, 64px); border-top: 2px solid var(--ink); }
-  .index h2 { font-size: 15px; font-weight: 600; color: var(--graphite); padding: 14px 0 6px; font-stretch: 100%; }
-  .index ol { list-style: none; margin: 0; padding: 0; }
-  .index li { margin: 0; border-bottom: 1px solid var(--rule); }
-  .index a { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 7.5em; gap: 4px 28px; align-items: baseline; padding: 14px 0; color: var(--ink); text-decoration: none; }
-  .index a:hover .ix-name { color: var(--mask); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .ix-name { font-family: var(--sans); font-weight: 700; font-size: clamp(18px, 1.7vw, 22px); font-stretch: 108%; }
-  .ix-what { color: var(--graphite); font-size: 17px; line-height: 1.45; }
-  .ix-when { font-family: var(--sans); font-size: 14px; color: var(--graphite); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
-  @media (max-width: 720px) {
-    .index a { grid-template-columns: minmax(0, 1fr) auto; }
-    .ix-what { grid-column: 1 / -1; grid-row: 2; }
-  }
-
-  figure.hero-photo { margin: clamp(40px, 6vw, 72px) 0 0; }
-  .hero-photo img { width: 100%; aspect-ratio: 2.4 / 1; object-fit: cover; }
-  .hero-photo figcaption { max-width: var(--wrap); margin: 0 auto; padding: 10px var(--pad) 0; }
-
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
   figcaption { font-family: var(--sans); font-size: 14px; line-height: 1.45; color: var(--graphite); margin-top: 10px; }
 
+  /* ---------- intro ---------- */
+  .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 28px; font-family: var(--sans); font-size: 15px; }
+  .top-bar .who { font-weight: 700; }
+  .top-bar nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .intro { padding-top: clamp(56px, 10vw, 136px); }
+  .intro h1 { font-size: clamp(44px, 7.4vw, 104px); font-stretch: 115%; line-height: .98; letter-spacing: -.025em; max-width: 14ch; }
+  .intro p { margin-top: clamp(24px, 3vw, 36px); font-size: clamp(20px, 1.8vw, 24px); line-height: 1.5; max-width: 33em; }
+  .intro .sub { margin-top: 14px; font-size: 17px; color: var(--graphite); max-width: 40em; }
+
+  /* work strip: photo tiles that jump to each project */
+  .strip { margin-top: clamp(56px, 8vw, 104px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+  .strip a { color: var(--ink); text-decoration: none; display: block; }
+  .strip .ph { aspect-ratio: 4 / 5; overflow: hidden; background: #E6E8E6; border-radius: 4px; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.6,.2,1); }
+  .strip a:hover img { transform: scale(1.04); }
+  .strip span { display: block; margin-top: 10px; font-family: var(--sans); font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .strip a:hover span { color: var(--mask); }
+  .strip small { display: block; font-family: var(--sans); font-size: 13px; color: var(--graphite); margin-top: 2px; }
+  @media (prefers-reduced-motion: reduce) { .strip img { transition: none; } }
+  @media (max-width: 860px) {
+    .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .strip a { scroll-snap-align: start; }
+  }
+
   /* ---------- projects ---------- */
-  .project { padding-top: clamp(64px, 9vw, 120px); scroll-margin-top: 12px; }
-  .p-head { border-top: 2px solid var(--ink); padding-top: 18px; }
-  .p-head h2 { font-size: clamp(30px, 4.2vw, 54px); font-stretch: 112%; line-height: 1.04; letter-spacing: -.015em; }
-  .p-meta { font-family: var(--sans); font-size: 15px; color: var(--graphite); margin-top: 10px; line-height: 1.5; }
-  .p-meta b { color: var(--ink); font-weight: 600; }
-  .p-sum { font-size: clamp(21px, 2.1vw, 27px); line-height: 1.4; margin-top: clamp(20px, 3vw, 32px); max-width: 34em; font-style: italic; font-weight: 400; }
+  .project { padding-top: clamp(96px, 13vw, 184px); scroll-margin-top: 16px; }
+  .p-title h2 { font-size: clamp(34px, 4.6vw, 64px); font-stretch: 115%; line-height: 1.02; letter-spacing: -.02em; }
+  .p-role { font-family: var(--sans); font-size: 15px; color: var(--graphite); margin-top: 12px; }
+  .p-role b { color: var(--ink); font-weight: 600; }
+  .lead { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.6; max-width: 34em; }
 
-  .p-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 44px); align-items: start; }
-  .p-body.solo { grid-template-columns: minmax(0, 1fr); max-width: 52em; }
-  .p-figs { display: grid; gap: 28px; position: sticky; top: 24px; }
+  /* split: big image one side, story the other */
+  .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: center; margin-top: clamp(32px, 4vw, 52px); }
+  .split.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .split.flip > figure { order: 2; }
   @media (max-width: 900px) {
-    .p-body { grid-template-columns: minmax(0, 1fr); }
-    .p-figs { position: static; }
+    .split, .split.flip { grid-template-columns: minmax(0, 1fr); }
+    .split.flip > figure { order: 0; }
   }
 
-  /* problem / what I did / result */
-  .story { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 24px; }
-  .story > dt { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--mask); padding-top: 4px; border-top: 1px solid var(--rule); padding-top: 16px; }
-  .story > dd { margin: 0; border-top: 1px solid var(--rule); padding: 14px 0 22px; max-width: 38em; }
-  .story > dt:first-of-type, .story > dt:first-of-type + dd { border-top: 0; padding-top: 2px; }
-  .story > dt:first-of-type { padding-top: 6px; }
-  .story dd.result { font-family: var(--sans); font-size: 19px; line-height: 1.5; }
-  .story dd.result strong { font-weight: 700; }
-  @media (max-width: 600px) {
-    .story { grid-template-columns: minmax(0, 1fr); }
-    .story > dt { border-top: 1px solid var(--rule); padding-top: 14px; }
-    .story > dd { border-top: 0; padding-top: 4px; }
-  }
+  /* the story: context, my part, outcome. Small labels keep it scannable. */
+  .story { font-size: 18.5px; line-height: 1.62; max-width: 34em; }
+  .story .k { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--mask); margin-bottom: 4px; }
+  .story p + .k { margin-top: 22px; }
+  .band .story .k { color: var(--mint); }
 
-  /* chapters inside Eco Illini, which really are a sequence */
-  .chapter { margin-top: clamp(40px, 6vw, 72px); }
-  .chapter:first-of-type { margin-top: clamp(28px, 4vw, 44px); }
-  .chapter > h3 { font-size: clamp(22px, 2.2vw, 28px); font-stretch: 108%; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
-  .chapter > h3 .step { font-size: 15px; font-weight: 600; color: #fff; background: var(--mask); padding: 2px 9px 3px; border-radius: 3px; font-stretch: 100%; transform: translateY(-3px); }
-  .chapter > h3 .role { font-size: 15px; font-weight: 500; color: var(--graphite); font-stretch: 100%; }
-  .chapter .p-body { margin-top: 20px; }
+  /* outcome numbers, quiet */
+  .facts { display: flex; flex-wrap: wrap; gap: 16px clamp(28px, 4vw, 52px); }
+  .facts div { font-family: var(--sans); font-size: 14px; color: var(--graphite); line-height: 1.35; max-width: 13em; }
+  .facts b { display: block; font-size: clamp(24px, 2.2vw, 30px); font-weight: 700; font-stretch: 110%; color: var(--ink); letter-spacing: -.01em; margin-bottom: 4px; white-space: nowrap; }
+  .outcome { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .outcome .k { margin-bottom: 10px; }
 
-  figure.wide-fig { margin: clamp(28px, 4vw, 44px) 0 0; }
-  .wide-fig img { width: 100%; aspect-ratio: 2.6 / 1; object-fit: cover; object-position: center 62%; }
+  /* Eco Illini: three seasons, side by side */
+  .eco-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 88px); align-items: end; }
+  @media (max-width: 900px) { .eco-intro { grid-template-columns: minmax(0, 1fr); } }
+  .eco-hero { margin-top: clamp(32px, 4vw, 52px); }
+  .eco-hero img { width: 100%; aspect-ratio: 2.4 / 1; object-fit: cover; border-radius: 4px; }
+  .seasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px); margin-top: clamp(48px, 6vw, 80px); }
+  @media (max-width: 900px) { .seasons { grid-template-columns: minmax(0, 1fr); gap: 64px; } }
+  .season .ph { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #E6E8E6; }
+  .season .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .season .when { font-family: var(--sans); font-size: 14px; color: var(--graphite); margin-top: 20px; }
+  .season .when b { color: var(--ink); font-weight: 600; }
+  .season h3 { font-size: 24px; font-stretch: 108%; margin-top: 4px; line-height: 1.2; }
+  .season .story { font-size: 17.5px; margin-top: 16px; }
 
-  /* dark band for the electronics work */
-  .band { background: var(--night); color: #DCE3E0; margin-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(64px, 9vw, 120px); }
-  .band > .project:first-child { padding-top: clamp(56px, 8vw, 104px); }
-  .band .p-head { border-color: #DCE3E0; }
-  .band .p-head h2, .band .p-sum { color: #F4F7F5; }
-  .band .p-meta, .band figcaption { color: #9DB0A9; }
-  .band .p-meta b { color: #F4F7F5; }
-  .band .story > dt { color: #7FD1B5; }
-  .band .story > dt, .band .story > dd { border-color: #2E3D38; }
-  .band a { color: #7FD1B5; }
-  .band li::marker { color: #7FD1B5; }
-  .band .status { display: inline-block; font-family: var(--sans); font-size: 14px; font-weight: 600; border: 1px solid #7FD1B5; color: #7FD1B5; border-radius: 3px; padding: 1px 8px 2px; margin-left: 6px; vertical-align: 2px; }
+  /* dark band for the circuit work */
+  .band { background: var(--night); color: #D9E2DE; margin-top: clamp(96px, 13vw, 184px); padding-bottom: clamp(96px, 13vw, 168px); }
+  .band .project:first-child { padding-top: clamp(80px, 10vw, 144px); }
+  .band h2 { color: #F4F7F5; }
+  .band .p-role, .band figcaption, .band .facts div { color: #97ABA4; }
+  .band .p-role b, .band .facts b { color: #F4F7F5; }
+  .band .outcome { border-color: #2D3C37; }
+  .band .tag { display: inline-block; vertical-align: middle; margin-left: 10px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--mint); border: 1px solid var(--mint); border-radius: 99px; padding: 2px 10px; letter-spacing: 0; transform: translateY(-4px); font-stretch: 100%; }
+  .split figure img { border-radius: 4px; }
+  .pair { display: grid; gap: 20px; }
 
-  /* other work + skills */
-  .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px clamp(28px, 4vw, 56px); margin-top: 32px; }
-  .others h3 { font-size: 19px; font-stretch: 105%; }
-  .others .p-meta { margin-top: 4px; font-size: 14px; }
-  .others p.desc { margin-top: 12px; font-size: 17px; }
+  /* other work */
+  .others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(32px, 4vw, 48px); }
+  @media (max-width: 900px) { .others { grid-template-columns: minmax(0, 1fr); } }
+  .others h3 { font-size: 20px; font-stretch: 106%; }
+  .others .p-role { margin-top: 4px; font-size: 14px; }
+  .others p.desc { margin-top: 12px; font-size: 17px; line-height: 1.6; }
 
-  .skills { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0 24px; margin-top: 28px; max-width: 60em; }
-  .skills dt { font-family: var(--sans); font-weight: 700; font-size: 15px; padding: 12px 0; border-top: 1px solid var(--rule); }
-  .skills dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 17px; }
-  @media (max-width: 600px) {
-    .skills { grid-template-columns: 1fr; }
-    .skills dd { border-top: 0; padding-top: 0; }
-  }
+  .skills { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 48px); border-top: 1px solid var(--rule); padding-top: 24px; }
+  @media (max-width: 900px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .skills { grid-template-columns: minmax(0, 1fr); } }
+  .skills h3 { font-size: 15px; font-weight: 700; }
+  .skills p { font-size: 16px; line-height: 1.55; margin-top: 6px; color: var(--graphite); }
 
-  footer { background: var(--mask); color: #EAF3EF; margin-top: clamp(72px, 10vw, 128px); padding: clamp(48px, 7vw, 88px) 0; }
-  footer h2 { font-size: clamp(26px, 3.4vw, 44px); font-stretch: 110%; line-height: 1.1; max-width: 20ch; color: #fff; }
-  footer p { margin-top: 16px; max-width: 36em; }
-  footer .links { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 28px; font-family: var(--sans); font-size: 17px; }
+  footer { margin-top: clamp(96px, 13vw, 168px); background: var(--mask); color: #E3F1EB; padding: clamp(56px, 8vw, 104px) 0; }
+  footer h2 { font-size: clamp(30px, 4vw, 54px); font-stretch: 112%; line-height: 1.06; color: #fff; max-width: 17ch; letter-spacing: -.015em; }
+  footer p { margin-top: 18px; max-width: 34em; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 30px; font-family: var(--sans); font-size: 17px; }
   footer a { color: #fff; }
   footer a:hover { color: #CDEBDF; }
 
   @media print {
     .band, footer { background: #fff; color: var(--ink); }
-    .band .p-head h2, .band .p-sum, footer h2, footer a { color: var(--ink); }
-    .p-figs { position: static; }
+    .band h2, footer h2, footer a { color: var(--ink); }
     .project, figure { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 
-<header class="top wrap">
+<header class="wrap">
   <div class="top-bar">
     <span class="who">Shuyang Fei</span>
     <nav aria-label="Contact">
       <a href="mailto:feishuyang1001@gmail.com">feishuyang1001@gmail.com</a>
       <a href="https://www.linkedin.com/in/sfei">LinkedIn</a>
-      <a href="tel:+12173778261">(217) 377-8261</a>
     </nav>
   </div>
 
   <div class="intro">
     <h1>Hardware systems engineer.</h1>
-    <p class="lede">I work where mechanical, electrical and software meet: designing the parts, integrating them, testing the result, and carrying an idea through to manufactured hardware that works.</p>
-    <p class="lede">Aerospace Engineering at the University of Illinois Urbana-Champaign, minor in Computer Engineering, graduating May 2028. Looking for 2027 internships and co-ops in mechatronics, systems integration and test.</p>
+    <p>I work where mechanical, electrical and software meet: designing the parts, integrating them, testing the result, and carrying an idea through to manufactured hardware that works.</p>
+    <p class="sub">Aerospace Engineering at the University of Illinois Urbana-Champaign, minor in Computer Engineering, graduating May 2028. Looking for 2027 internships and co-ops in mechatronics, systems integration and test.</p>
   </div>
 
-  <section class="index" aria-labelledby="index-title">
-    <h2 id="index-title">Projects on this page</h2>
-    <ol>
-      <li><a href="#eco-illini"><span class="ix-name">Eco Illini Supermileage</span><span class="ix-what">Built the carbon fiber body, raced the car, now lead the design of the next one</span><span class="ix-when">2025 to now</span></a></li>
-      <li><a href="#wind-tunnel"><span class="ix-name">Wind tunnel sensor system</span><span class="ix-what">A low-cost board that measures lift, drag and airspeed, plus a guide to build it</span><span class="ix-when">2026 to now</span></a></li>
-      <li><a href="#ultrasonic"><span class="ix-name">Ultrasonic flow mapping</span><span class="ix-what">A sensor that maps airflow with sound, designed and checked in simulation</span><span class="ix-when">2026</span></a></li>
-      <li><a href="#avionics"><span class="ix-name">Rocket avionics bay</span><span class="ix-what">Designed, built and tested the electronics housing of a two-stage rocket</span><span class="ix-when">2024 to 2025</span></a></li>
-      <li><a href="#drone"><span class="ix-name">Drone power model</span><span class="ix-what">Predicted a drone's power draw from how it flies</span><span class="ix-when">2025</span></a></li>
-      <li><a href="#other"><span class="ix-name">Other work and skills</span><span class="ix-what">Brose internship, robotics and digital systems coursework</span><span class="ix-when">2025 to 2026</span></a></li>
-    </ol>
-  </section>
+  <nav class="strip" aria-label="Projects">
+    <a href="#eco-illini"><div class="ph"><img src="assets/img/body-vacuum-cure.jpg" alt=""></div><span>Eco Illini car</span><small>Composites Lead, Chief Engineer</small></a>
+    <a href="#wind-tunnel"><div class="ph"><img src="assets/img/wind-tunnel-board.jpg" alt="" style="object-position: 40% center"></div><span>Wind tunnel sensor system</span><small>Research</small></a>
+    <a href="#ultrasonic"><div class="ph"><img src="assets/img/ultrasonic-board.jpg" alt=""></div><span>Ultrasonic flow mapping</span><small>Research</small></a>
+    <a href="#avionics"><div class="ph"><img src="assets/img/avionics-sleds.jpg" alt=""></div><span>Rocket avionics bay</span><small>Illinois Space Society</small></a>
+    <a href="#drone"><div class="ph"><img src="assets/img/drone-path.jpg" alt="" style="object-position: 45% center"></div><span>Drone power model</span><small>Agricultural Drone Lab</small></a>
+  </nav>
 </header>
-
-<figure class="hero-photo">
-  <img src="assets/img/eco-cars-ims.jpg" width="1800" height="750" alt="Two Eco Illini cars, one with its body shell lifted off, on the pit lane at Indianapolis Motor Speedway">
-  <figcaption>Eco Illini at Shell Eco-marathon Americas 2026, Indianapolis Motor Speedway.</figcaption>
-</figure>
 
 <main>
 
 <!-- ================= ECO ILLINI ================= -->
 <section class="project wrap" id="eco-illini" aria-labelledby="eco-title">
-  <div class="p-head">
-    <h2 id="eco-title">Eco Illini Supermileage</h2>
-    <p class="p-meta">A battery-electric car built for the Shell Eco-marathon, a competition to drive the furthest on the least energy.<br><b>Composites Lead</b>, May 2025 to Apr 2026. <b>Chief Engineer</b>, Mar 2026 to present.</p>
+  <div class="eco-intro">
+    <div class="p-title">
+      <h2 id="eco-title">Eco Illini Supermileage</h2>
+      <p class="p-role"><b>Composites Lead</b>, May 2025 to Apr 2026<br><b>Chief Engineer</b>, Mar 2026 to present</p>
+    </div>
+    <p class="lead">A battery-electric car built for the Shell Eco-marathon, where the goal is to drive the furthest on the least energy. I joined to make its carbon fiber body, and now lead the engineering of the whole car.</p>
   </div>
-  <p class="p-sum">I joined to build a car body nobody had written down how to make. I got it built and raced, and now I lead the design of the whole next car.</p>
 
-  <article class="chapter" aria-labelledby="eco-1">
-    <h3 id="eco-1"><span class="step">1</span>Making the 2026 body <span class="role">Composites Lead, 12-person team</span></h3>
-    <div class="p-body">
-      <dl class="story">
-        <dt>Problem</dt>
-        <dd>The carbon fiber body was designed, but there was no manufacturing guide. Our first upper body never cured in a below-freezing shop and had to be torn out, and the lower body flexed at its four frame mounts, which wastes energy as vibration.</dd>
-        <dt>What I did</dt>
-        <dd>
-          <ul>
-            <li>Traced the failed cure to shop temperature. With the team, built a car-length heated enclosure and changed the primer catalyst and surface prep, then made the <strong>2.5 m body</strong>.</li>
-            <li>Used <strong>FEA</strong> to find where the lower body was most stressed around its mounts, then added honeycomb core down the middle and thermoformed foam on the curves.</li>
-            <li>Designed Fusion 360 fixtures to place aluminum mounting inserts precisely, and quick-release panels so the driver can get out in under 7 seconds.</li>
-            <li>Stepped outside composites to lead the electrical packaging redesign and co-lead the wiring harness in the weeks before competition.</li>
-          </ul>
-        </dd>
-        <dt>Result</dt>
-        <dd class="result">The body cured, stopped flexing and raced. The process is written down so the next team can repeat it.</dd>
-      </dl>
-      <div class="p-figs">
-        <figure>
-          <img src="assets/img/body-vacuum-cure.jpg" width="1400" height="1400" loading="lazy" alt="The lower body shell sealed under a vacuum bag during cure">
-          <figcaption>Lower body under vacuum while the honeycomb core layer cures.</figcaption>
-        </figure>
+  <figure class="eco-hero">
+    <img src="assets/img/eco-cars-ims.jpg" width="1800" height="750" alt="Two Eco Illini cars, one with its body shell lifted off, on pit lane at Indianapolis Motor Speedway">
+    <figcaption>At Shell Eco-marathon Americas 2026, Indianapolis Motor Speedway.</figcaption>
+  </figure>
+
+  <div class="seasons">
+    <article class="season">
+      <div class="ph"><img src="assets/img/body-vacuum-cure.jpg" width="1400" height="1400" loading="lazy" alt="The lower body shell sealed under a vacuum bag during cure"></div>
+      <p class="when"><b>Composites Lead</b>, 12-person team</p>
+      <h3>Making the body</h3>
+      <div class="story">
+        <p class="k">Context</p>
+        <p>The body was designed, but nobody had written down how to make it. Our first upper body never cured in a freezing shop, and the lower body flexed at its frame mounts.</p>
+        <p class="k">My part</p>
+        <p>Traced the cure to shop temperature, and with the team built a car-length heated enclosure and reworked the primer and surface prep. Used FEA to find the high-stress areas and stiffened them with honeycomb core and foam.</p>
+        <div class="outcome"><p class="k">Outcome</p><div class="facts"><div><b>2.5 m</b>carbon fiber body, built and raced</div></div></div>
       </div>
-    </div>
-  </article>
-
-  <article class="chapter" aria-labelledby="eco-2">
-    <h3 id="eco-2"><span class="step">2</span>Racing it <span class="role">Chief Engineer, 15-person race crew</span></h3>
-    <div class="p-body">
-      <dl class="story">
-        <dt>Problem</dt>
-        <dd>At competition the car has to be integrated, pass technical inspection and then be tuned run by run, with a few days and a small crew.</dd>
-        <dt>What I did</dt>
-        <dd>Led the crew through vehicle integration, technical inspection, race strategy and tuning between runs.</dd>
-        <dt>Result</dt>
-        <dd class="result">17th place at <strong>115.9 mi/kWh</strong>, after gaining 10.3 mi/kWh during competition week.</dd>
-      </dl>
-      <div class="p-figs">
-        <figure>
-          <img src="assets/img/electrical-bay.jpg" width="1800" height="1200" loading="lazy" alt="Open electrical and drivetrain compartment of the 2026 car at competition">
-          <figcaption>Electrical and drivetrain bay, opened up at competition.</figcaption>
-        </figure>
+    </article>
+    <article class="season">
+      <div class="ph"><img src="assets/img/electrical-bay.jpg" width="1800" height="1200" loading="lazy" alt="Open electrical and drivetrain compartment of the car at competition"></div>
+      <p class="when"><b>Chief Engineer</b>, 15-person race crew</p>
+      <h3>Racing it</h3>
+      <div class="story">
+        <p class="k">Context</p>
+        <p>At competition the car has a few days to be integrated, pass technical inspection and be tuned run by run.</p>
+        <p class="k">My part</p>
+        <p>Led the crew through vehicle integration, inspection, race strategy and tuning between runs.</p>
+        <div class="outcome"><p class="k">Outcome</p><div class="facts"><div><b>115.9 mi/kWh</b>17th place, up 10.3 mi/kWh over the week</div></div></div>
       </div>
-    </div>
-  </article>
-
-  <article class="chapter" aria-labelledby="eco-3">
-    <h3 id="eco-3"><span class="step">3</span>Designing the 2027 car <span class="role">Chief Engineer, 50+ engineers</span></h3>
-    <div class="p-body solo">
-      <dl class="story">
-        <dt>Problem</dt>
-        <dd>The 2026 car hung everything on an aluminum frame, ran power through extra converters, and gave us no data on where energy was lost.</dd>
-        <dt>What I did</dt>
-        <dd>
-          <p style="margin-bottom:.7em">I define how the electrical, mechanical and composite systems fit together and sign off designs, parts lists, and test and build plans. The teams are building:</p>
-          <ul>
-            <li>A <strong>load-bearing carbon fiber body</strong> that carries the steering, drivetrain and driver, so the frame goes away. I split it into a design team finding load paths with FEA and a manufacturing team testing core thickness, layups and bonding to remove last year's voids.</li>
-            <li>A <strong>51.8 V electrical system</strong> with one central power distribution board, fewer converters and short 12 V runs, plus our own battery pack, battery management board and a board that cycles every cell to characterize it.</li>
-            <li>A new <strong>telemetry team</strong> I founded so the car finally has data: STM32 sensor nodes on CAN for wheel speed, steering angle, temperature, IMU and GPS, sent live to the driver and back to the pit.</li>
-            <li><strong>Side-stick steering</strong> on Ackermann geometry in place of a wheel, giving the reclined driver a clear view and letting the tires scrub less in turns.</li>
-          </ul>
-        </dd>
-        <dt>Result</dt>
-        <dd class="result">Projected <strong>30% lighter</strong> and <strong>50% more efficient</strong> than the 2026 car. In build now.</dd>
-      </dl>
-    </div>
-    <figure class="wide-fig">
-      <img src="assets/img/chassis-2026.jpg" width="1800" height="750" loading="lazy" alt="Bare 2026 rolling chassis on a workbench, with an aluminum spine, three wheels and a belt drive">
-      <figcaption>The 2026 chassis on its aluminum spine. In the 2027 car the carbon fiber body carries these loads itself.</figcaption>
-    </figure>
-  </article>
+    </article>
+    <article class="season">
+      <div class="ph"><img src="assets/img/chassis-2026.jpg" width="1800" height="750" loading="lazy" alt="Bare 2026 rolling chassis on a workbench with an aluminum spine" style="object-position: 40% 60%"></div>
+      <p class="when"><b>Chief Engineer</b>, 50+ engineers</p>
+      <h3>Designing the next car</h3>
+      <div class="story">
+        <p class="k">Context</p>
+        <p>The 2026 car hung everything on this aluminum frame, ran power through extra converters, and gave us no data on where energy went.</p>
+        <p class="k">My part</p>
+        <p>I set how the systems fit together and sign off the designs. The teams are building a load-bearing carbon body that replaces the frame, a 51.8 V system with central power distribution, side-stick steering, and live telemetry from a team I founded.</p>
+        <div class="outcome"><p class="k">Outcome, projected</p><div class="facts"><div><b>30%</b>lighter</div><div><b>50%</b>more efficient</div></div></div>
+      </div>
+    </article>
+  </div>
 </section>
 
-<!-- ================= ELECTRONICS BAND ================= -->
+<!-- ================= CIRCUIT WORK ================= -->
 <div class="band">
 
 <section class="project wrap" id="wind-tunnel" aria-labelledby="wt-title">
-  <div class="p-head">
+  <div class="p-title">
     <h2 id="wt-title">Wind tunnel sensor system</h2>
-    <p class="p-meta"><b>Undergraduate Researcher</b>, UIUC, with Prof. Wroblewski. Aug 2026 to present.</p>
+    <p class="p-role"><b>Undergraduate Researcher</b>, UIUC, Aug 2026 to present</p>
   </div>
-  <p class="p-sum">I designed a low-cost sensor system for student wind tunnels, took the circuit board from schematic to manufactured hardware, and wrote a guide so students with no electronics background can build it.</p>
-  <div class="p-body">
-    <dl class="story">
-      <dt>Problem</dt>
-      <dd>Measuring the forces on a model in a wind tunnel usually takes an expensive lab balance and data acquisition system. The goal was a kit a student can build that measures lift, drag, airspeed and air density.</dd>
-      <dt>What I did</dt>
-      <dd>
-        <ul>
-          <li>Set the requirements and sized the sensors to a small wing: three 1 kg load cells for 0.4 to 9.4 N of lift and 0.007 to 1.4 N of drag, and a <strong>±500 Pa</strong> pressure sensor for the airspeed range. Two cells give lift and pitching moment, a third gives drag.</li>
-          <li>Developed the board's schematic and 4-layer layout in <strong>KiCad</strong> around an ESP32-S3, with sensor inputs, battery power with reverse-polarity protection, wireless data and SD-card logging. Ordered factory-assembled boards at about $34 each and brought them up.</li>
-          <li>Created an <strong>interactive build guide</strong> that walks a beginner through the whole build, with KiCad walkthroughs, a live 3D board view and 140+ pages of build logs. I wrote the content and designed the guide; the web app was coded with AI assistance.</li>
-        </ul>
-      </dd>
-      <dt>Result</dt>
-      <dd class="result">Manufactured boards and a complete build guide, so students who have never designed a circuit can build the system themselves.</dd>
-    </dl>
-    <div class="p-figs">
-      <figure>
-        <img src="assets/img/wind-tunnel-board.jpg" width="1600" height="1118" loading="lazy" alt="3D render of the 4-layer wind tunnel sensor board with pressure sensor, connectors and ESP32-S3 module">
-        <figcaption>The 4-layer sensor board, 86 × 58 mm (KiCad render).</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/img/build-guide.jpg" width="1440" height="900" loading="lazy" alt="Opening page of the interactive build guide, showing a 3D model of the wind tunnel rig">
-        <figcaption>The build guide's opening page, with a 3D model of the rig you can turn.</figcaption>
-      </figure>
+  <div class="split">
+    <figure class="pair">
+      <img src="assets/img/wind-tunnel-board.jpg" width="1600" height="1118" loading="lazy" alt="3D render of the 4-layer wind tunnel sensor board">
+      <img src="assets/img/build-guide.jpg" width="1440" height="900" loading="lazy" alt="Opening page of the interactive build guide with a 3D model of the rig">
+      <figcaption>The sensor board in KiCad, and the opening page of the build guide.</figcaption>
+    </figure>
+    <div class="story">
+      <p class="k">Context</p>
+      <p>Measuring the forces on a model in a wind tunnel usually takes an expensive lab balance. The goal was a system students can build themselves that measures lift, drag and airspeed.</p>
+      <p class="k">My part</p>
+      <p>Set the requirements and sized the load cells and pressure sensor to a small wing's forces. Designed the custom ESP32 board in KiCad, from schematic to 4-layer layout, then had it manufactured and brought it up. Wrote an interactive build guide so a student with no electronics background can build their own.</p>
+      <div class="outcome"><p class="k">Outcome</p>
+        <div class="facts">
+          <div><b>~$34</b>per assembled board</div>
+          <div><b>140+</b>pages of build logs</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="project wrap" id="ultrasonic" aria-labelledby="us-title">
-  <div class="p-head">
-    <h2 id="us-title">Ultrasonic flow mapping <span class="status">Designed, not yet built</span></h2>
-    <p class="p-meta"><b>Undergraduate Researcher</b>, UIUC, with Prof. Wroblewski. Aug to Nov 2026.</p>
+  <div class="p-title">
+    <h2 id="us-title">Ultrasonic flow mapping <span class="tag">Designed, not yet built</span></h2>
+    <p class="p-role"><b>Undergraduate Researcher</b>, UIUC, Aug to Nov 2026</p>
   </div>
-  <p class="p-sum">I designed a sensor that maps airflow using sound instead of probes, and verified its electronics in simulation before any layout.</p>
-  <div class="p-body">
-    <dl class="story">
-      <dt>Problem</dt>
-      <dd>Probes placed in a wind tunnel disturb the airflow they are trying to measure. Sound travels faster with the wind and slower against it, so timing sound across the test section can map the flow without touching it.</dd>
-      <dt>What I did</dt>
-      <dd>
-        <ul>
-          <li>Laid out eight ultrasonic transducers on a ring, timing sound across <strong>56 paths</strong> to reconstruct a 2D velocity map of the flow.</li>
-          <li>Bench-tested the transducers with an STM32 driver circuit and an <strong>oscilloscope</strong>, measuring drive level, resonance and received signal to set how much gain the receiver needed.</li>
-          <li>Designed the 411-part mixed-signal board with a written verification plan, testing it in <strong>SPICE</strong> across temperature and part tolerances.</li>
-        </ul>
-      </dd>
-      <dt>Result</dt>
-      <dd class="result">Simulation caught 7 design problems, all fixed before layout. The 6-layer board design is complete.</dd>
-    </dl>
-    <div class="p-figs">
-      <figure>
-        <img src="assets/img/ultrasonic-board.jpg" width="1600" height="1052" loading="lazy" alt="3D render of the 6-layer ultrasonic timing board with eight transducer connectors">
-        <figcaption>The 6-layer board, with one connector per transducer (KiCad render).</figcaption>
-      </figure>
+  <div class="split flip">
+    <figure>
+      <img src="assets/img/ultrasonic-board.jpg" width="1600" height="1052" loading="lazy" alt="3D render of the 6-layer ultrasonic timing board with eight transducer connectors">
+      <figcaption>The 6-layer board, one connector per transducer.</figcaption>
+    </figure>
+    <div class="story">
+      <p class="k">Context</p>
+      <p>Probes disturb the air they measure. Sound travels faster with the flow and slower against it, so timing sound across a wind tunnel can map the flow without touching it.</p>
+      <p class="k">My part</p>
+      <p>Designed a ring of eight transducers timing sound across 56 paths to rebuild a 2D picture of the flow. Bench-tested the transducers on an oscilloscope, then designed the 411-part board and tested it in SPICE across temperature and part tolerances.</p>
+      <div class="outcome"><p class="k">Outcome</p>
+        <div class="facts"><div><b>7</b>design problems caught in simulation, before layout</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -345,105 +280,90 @@
 
 <!-- ================= AVIONICS ================= -->
 <section class="project wrap" id="avionics" aria-labelledby="av-title">
-  <div class="p-head">
+  <div class="p-title">
     <h2 id="av-title">Rocket avionics bay</h2>
-    <p class="p-meta"><b>Avionics Engineer</b>, Illinois Space Society. Aug 2024 to Aug 2025.</p>
+    <p class="p-role"><b>Avionics Engineer</b>, Illinois Space Society, Aug 2024 to Aug 2025</p>
   </div>
-  <p class="p-sum">I designed, built and tested the structure that holds a rocket's electronics, and fixed its radio link by testing the right thing.</p>
-  <div class="p-body">
-    <dl class="story">
-      <dt>Problem</dt>
-      <dd>The first stage of a two-stage rocket had to carry flight computers, batteries, antennas and parachute-firing circuits in a 4-inch carbon fiber body, survive the flight, and keep a radio link to the ground. Early radio tests were unreliable.</dd>
-      <dt>What I did</dt>
-      <dd>
-        <ul>
-          <li>Designed the <strong>avionics bay</strong> in Siemens NX as swappable modules for battery, altimeters and parachute circuits on fiberglass bulkheads, then cut, printed, assembled and wired it.</li>
-          <li>Range-only radio tests showed no pattern, so I tested signal strength by <strong>antenna orientation</strong>. That showed the antennas blocking each other. We moved one antenna low and aft and spread the top two away from each other and the metal rail, with a fiberglass nose cone to let signal out.</li>
-          <li>Wrote an I2C ADC driver in C++ on ESP32 that measures the power buses and four parachute channels and sends them over radio, so we could confirm every circuit before launch.</li>
-          <li>Wrote the <strong>pre-launch checklists</strong> and full-system test sequences, and owned first-stage electronics integration at launch.</li>
-        </ul>
-      </dd>
-      <dt>Result</dt>
-      <dd class="result">The rocket flew to <strong>Mach 2.4 and about 75,000 ft</strong>, and the electronics were recovered intact.</dd>
-    </dl>
-    <div class="p-figs">
-      <figure>
-        <img src="assets/img/avionics-sleds.jpg" width="601" height="595" loading="lazy" alt="Two assembled avionics bays with wiring, batteries and bulkheads, laid on a bench">
-        <figcaption>Both stages' avionics bays before integration.</figcaption>
-      </figure>
+  <div class="split">
+    <figure>
+      <img src="assets/img/avionics-sleds.jpg" width="601" height="595" loading="lazy" alt="Two assembled avionics bays with wiring, batteries and bulkheads on a bench" style="width:100%">
+      <figcaption>Both stages' avionics bays before integration.</figcaption>
+    </figure>
+    <div class="story">
+      <p class="k">Context</p>
+      <p>The first stage of a two-stage rocket had to carry its flight computers, batteries, antennas and parachute circuits through a supersonic flight, and keep a radio link through a carbon fiber body.</p>
+      <p class="k">My part</p>
+      <p>Designed and built the avionics bay as swappable modules on fiberglass bulkheads. When the radio link was unreliable, I tested signal by antenna orientation instead of range, which showed the antennas blocking each other, and we rearranged them. Wrote the pre-launch checklists and the voltage-sensing code that confirmed every circuit before launch.</p>
+      <div class="outcome"><p class="k">Outcome</p>
+        <div class="facts">
+          <div><b>Mach 2.4</b>to about 75,000 ft</div>
+          <div><b>Intact</b>electronics recovered</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= DRONE ================= -->
 <section class="project wrap" id="drone" aria-labelledby="dr-title">
-  <div class="p-head">
+  <div class="p-title">
     <h2 id="dr-title">Drone power model</h2>
-    <p class="p-meta"><b>Undergraduate Researcher</b>, UIUC Agricultural Drone Lab. Aug to Dec 2025.</p>
+    <p class="p-role"><b>Undergraduate Researcher</b>, UIUC Agricultural Drone Lab, Aug to Dec 2025</p>
   </div>
-  <p class="p-sum">I turned flight logs into a model that predicts how much power a drone uses from how it is flying.</p>
-  <div class="p-body">
-    <dl class="story">
-      <dt>Problem</dt>
-      <dd>To plan flight paths that save energy, the lab needed to know how a drone's power draw depends on its speed, attitude and acceleration.</dd>
-      <dt>What I did</dt>
-      <dd>
-        <ul>
-          <li>Kept the lab's <strong>PX4 hexarotor</strong> flight-ready: airframe checks, IMU calibration, GPS lock in QGroundControl, and LiPo pack balancing.</li>
-          <li>Built <strong>MATLAB</strong> pipelines that line up each flight's state with its measured power draw from the logs.</li>
-          <li>Physics-based equations did not capture the relationship well, so I trained a <strong>Random Forest</strong> model in Python instead.</li>
-        </ul>
-      </dd>
-      <dt>Result</dt>
-      <dd class="result"><strong>Over 90% accuracy</strong> on flights the model had never seen. Another group used it to plan energy-saving flight paths.</dd>
-    </dl>
-    <div class="p-figs">
-      <figure>
-        <img src="assets/img/drone-path.jpg" width="1800" height="1460" loading="lazy" alt="3D plot of a planned drone flight path, colored by acceleration">
-        <figcaption>A flight path planned by the other group using the power model, colored by acceleration.</figcaption>
-      </figure>
+  <div class="split flip">
+    <figure>
+      <img src="assets/img/drone-path.jpg" width="1800" height="1460" loading="lazy" alt="3D plot of a planned drone flight path, colored by acceleration">
+      <figcaption>A path another group planned with the model, colored by acceleration.</figcaption>
+    </figure>
+    <div class="story">
+      <p class="k">Context</p>
+      <p>To plan flights that save energy, the lab needed to know how a drone's power draw depends on the way it flies.</p>
+      <p class="k">My part</p>
+      <p>Kept the hexarotor flight-ready and turned its flight logs into clean data in MATLAB. Physics equations didn't capture the relationship well, so I trained a Random Forest model in Python that predicts power from flight state.</p>
+      <div class="outcome"><p class="k">Outcome</p>
+        <div class="facts">
+          <div><b>&gt;90%</b>accuracy on flights it had never seen</div>
+          <div><b>Used</b>by another group to plan energy-saving paths</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= OTHER ================= -->
 <section class="project wrap" id="other" aria-labelledby="other-title">
-  <div class="p-head">
-    <h2 id="other-title">Other work</h2>
-  </div>
+  <div class="p-title"><h2 id="other-title">Also</h2></div>
   <div class="others">
     <div>
-      <h3>Integrated robotic joint study</h3>
-      <p class="p-meta"><b>Product Engineering Intern</b>, Brose, Shanghai. Jun to Jul 2025.</p>
-      <p class="desc">Researched whether Brose should launch an integrated robotic joint, benchmarking 80+ joints and suppliers. Recommended in-house motors with outsourced gearing to serve China's robotics startups, and designed a proof-of-concept motor housing in CATIA V5 with cooling and wiring channels.</p>
+      <h3>Robotic joint study at Brose</h3>
+      <p class="p-role">Product Engineering Intern, Shanghai, summer 2025</p>
+      <p class="desc">Researched whether Brose should make an integrated robotic joint, benchmarking 80+ joints and suppliers, and recommended in-house motors with outsourced gearing for China's robotics startups. Designed a proof-of-concept motor housing with cooling and wiring channels.</p>
     </div>
     <div>
-      <h3>Robotics, ECE 470</h3>
-      <p class="p-meta">Course project, Fall 2026.</p>
-      <p class="desc">Planned spacecraft attitude turns that keep a camera pointed away from the Sun and Moon, using PRM and A* search, torque-limited timing and computed-torque control: 30 of 30 test missions passed, against 10 for the baseline. Also programmed a UR3e arm for camera-guided pick-and-place.</p>
+      <h3>Spacecraft attitude planning</h3>
+      <p class="p-role">Robotics course project, Fall 2026</p>
+      <p class="desc">Planned spacecraft turns that keep a camera from pointing at the Sun or Moon, using path search and torque-limited control. It completed all 30 test missions, against 10 for the baseline. Also programmed a UR3e arm for camera-guided pick-and-place.</p>
     </div>
     <div>
-      <h3>Digital systems, ECE 385</h3>
-      <p class="p-meta">Course project, Summer 2026.</p>
-      <p class="desc">Built a 16-bit processor in SystemVerilog running programs on an FPGA, and a MicroBlaze system-on-chip with a USB keyboard and HDMI text display.</p>
+      <h3>A processor on an FPGA</h3>
+      <p class="p-role">Digital systems course project, Summer 2026</p>
+      <p class="desc">Built a 16-bit processor in SystemVerilog that runs programs on an FPGA, and a system-on-chip with a USB keyboard and HDMI text display.</p>
     </div>
   </div>
 
-  <h3 style="margin-top: clamp(48px, 6vw, 72px); font-size: clamp(22px, 2.2vw, 28px); font-stretch: 108%;">Skills</h3>
-  <dl class="skills">
-    <dt>Electrical</dt><dd>KiCad PCB design, mixed-signal circuits, SPICE, I2C, SPI, UART, CAN, ESP32, STM32, FPGA, oscilloscopes</dd>
-    <dt>Software</dt><dd>C, C++, Python, MATLAB, SystemVerilog, Vivado, ROS2, OpenCV, Git, Linux, PX4, QGroundControl</dd>
-    <dt>Mechanical</dt><dd>Siemens NX, CATIA V5, Fusion 360, FEA, design for manufacturing, fixture design</dd>
-    <dt>Manufacturing</dt><dd>Composite layup, vacuum bagging, 3D printing, waterjet cutting, welding, soldering</dd>
-    <dt>Languages</dt><dd>English and Mandarin, both native</dd>
-  </dl>
+  <div class="skills" aria-label="Skills">
+    <div><h3>Electrical</h3><p>KiCad, mixed-signal circuits, SPICE, I2C, SPI, CAN, ESP32, STM32, FPGA, oscilloscopes</p></div>
+    <div><h3>Software</h3><p>C, C++, Python, MATLAB, SystemVerilog, ROS2, OpenCV, Git, Linux, PX4</p></div>
+    <div><h3>Mechanical</h3><p>Siemens NX, CATIA V5, Fusion 360, FEA, design for manufacturing, fixture design</p></div>
+    <div><h3>Manufacturing</h3><p>Composite layup, vacuum bagging, 3D printing, waterjet cutting, welding, soldering</p></div>
+  </div>
 </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <h2>Looking for a 2027 internship or co-op in hardware.</h2>
+    <h2>Looking for a 2027 internship or co-op.</h2>
     <p>Mechatronics, systems integration and test, and taking products to manufacturing. Summer and semester co-ops both work.</p>
     <div class="links">
       <a href="mailto:feishuyang1001@gmail.com">feishuyang1001@gmail.com</a>
