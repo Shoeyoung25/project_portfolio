@@ -408,8 +408,8 @@
       </ul>
       <div class="outcome"><p class="k">Outcome</p>
         <div class="facts">
-          <div><b data-count>Mach 2.4</b>to about 75,000 ft</div>
-          <div><b>Intact</b>electronics recovered</div>
+          <div><b data-count>Mach 2.4</b>two-stage flight</div>
+          <div><b data-count>75,000 ft</b>apogee, electronics recovered intact</div>
         </div>
       </div>
     </div>
@@ -532,14 +532,15 @@
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
         const el = en.target, text = el.textContent;
-        const m = text.match(/(\d+(?:\.\d+)?)/);
+        const m = text.match(/(\d[\d,]*(?:\.\d+)?)/);
         if (!m) return;
-        const end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length;
+        const comma = m[1].includes(','), raw = m[1].replace(/,/g, '');
+        const end = parseFloat(raw), dec = (raw.split('.')[1] || '').length;
         const pre = text.slice(0, m.index), post = text.slice(m.index + m[1].length);
         const t0 = performance.now(), dur = 1100;
         const step = now => {
           const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3);
-          el.textContent = pre + (end * k).toFixed(dec) + post;
+          const v = end * k; el.textContent = pre + (comma ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + post;
           if (p < 1) requestAnimationFrame(step); else el.textContent = text;
         };
         requestAnimationFrame(step);
